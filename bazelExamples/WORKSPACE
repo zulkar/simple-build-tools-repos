@@ -1,0 +1,41 @@
+# WORKSPACE file for older Bazel versions (backward compatibility)
+# Note: MODULE.bazel is preferred for Bazel 6+, but WORKSPACE is kept for compatibility
+
+workspace(name = "bazel_test_project")
+
+load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+# Rules Kotlin
+http_archive(
+    name = "rules_kotlin",
+    sha256 = "e124d1390bdc4ff334ca556d4f9f0f1f1a8b742f1d0f46d7bf94a9412c9cc38b",
+    url = "https://github.com/bazelbuild/rules_kotlin/releases/download/v2.2.0/rules_kotlin-v2.2.0.tar.gz",
+)
+
+load("@rules_kotlin//kotlin:repositories.bzl", "kotlin_repositories")
+load("@rules_kotlin//kotlin:core.bzl", "kt_register_toolchains")
+kotlin_repositories()
+kt_register_toolchains()
+
+# Rules JVM External
+http_archive(
+    name = "rules_jvm_external",
+    sha256 = "d31e369b854321ca0e83426f3c949ae606b4336ad76cfe0c4b0a6b1d2b0e4c0a",
+    strip_prefix = "rules_jvm_external-5.3",
+    url = "https://github.com/bazelbuild/rules_jvm_external/archive/5.3.zip",
+)
+
+load("@rules_jvm_external//:defs.bzl", "maven_install")
+
+# Maven dependencies
+maven_install(
+    artifacts = [
+        "com.google.guava:guava:32.1.2-jre",
+        "junit:junit:4.13.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:1.9.20",
+        "org.jetbrains.kotlin:kotlin-test:1.9.20",
+    ],
+    repositories = [
+        "https://repo1.maven.org/maven2",
+    ],
+)

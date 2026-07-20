@@ -1,0 +1,6 @@
+# Default to Bzlmod for Bazel 9.
+common --enable_bzlmod
+
+# Fallback to legacy WORKSPACE mode if needed:
+#   bazel --config=workspace build //...
+common:workspace --noenable_bzlmod

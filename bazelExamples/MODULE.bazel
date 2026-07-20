@@ -1,0 +1,32 @@
+module(
+    name = "bazel_test_project",
+    version = "1.0.0",
+)
+
+# External dependencies - demonstrating external dependency resolution
+bazel_dep(name = "rules_kotlin", version = "2.2.0")
+bazel_dep(name = "rules_jvm_external", version = "5.3")
+bazel_dep(name = "rules_java", version = "7.1.0")
+
+## Note: rules_kotlin uses Bzlmod; no explicit extension is needed for defaults.
+
+# JVM external rules for Maven dependencies
+# Note: For MODULE.bazel, maven_install is typically configured via WORKSPACE
+# or using the maven extension. This demonstrates the module system setup.
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+
+# Maven dependencies - external dependencies
+maven.install(
+    name = "maven",
+    artifacts = [
+        "com.google.guava:guava:32.1.2-jre",
+        "junit:junit:4.13.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:1.9.20",
+        "org.jetbrains.kotlin:kotlin-test:1.9.20",
+    ],
+    repositories = [
+        "https://repo1.maven.org/maven2",
+    ],
+)
+
+use_repo(maven, "maven")
